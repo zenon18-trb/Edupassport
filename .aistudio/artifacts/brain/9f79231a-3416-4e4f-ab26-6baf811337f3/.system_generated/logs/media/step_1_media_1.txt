@@ -1,0 +1,41 @@
+CBSE (NCERT) - CLASS 7 MATHEMATICS SYLLABUS
+Academic Session: 2026-27 (Destination Curriculum)
+
+Chapter 1: Integers
+- Prerequisites: Number line, basic integer operations
+- Topics: Properties of addition, subtraction, multiplication, and division of integers; word problems
+
+Chapter 2: Fractions and Decimals
+- Prerequisites: Equivalent fractions, LCM, basic fraction addition/subtraction
+- Topics:
+  * Multiplication of fractions (fraction by whole number, fraction by fraction, operator 'of')
+  * Division of fractions (reciprocal, whole number by fraction, fraction by fraction)
+  * Multiplication and division of decimals (including decimal by decimal)
+
+Chapter 3: Data Handling
+- Topics: Arithmetic mean, range, mode, median, double bar graphs, basic probability/chance
+
+Chapter 4: Simple Equations
+- Topics: Forming equations from statements, solving equations via transposition, real-world applications
+
+Chapter 5: Lines and Angles
+- Topics: Pairs of angles, transversal intersecting parallel lines (corresponding, alternate interior angles)
+
+Chapter 6: The Triangle and its Properties
+- Topics: Medians, altitudes, exterior angle property, angle sum property, Pythagoras property
+
+Chapter 7: Comparing Quantities
+- Topics: Percentage conversion, profit & loss, simple interest
+
+Chapter 8: Rational Numbers
+- Prerequisites: Integers + Operations on Fractions
+- Topics: Standard form, comparison, operations on rational numbers
+
+Chapter 9: Perimeter and Area
+- Topics: Area of parallelogram, triangle, circumference and area of circles
+
+Chapter 10: Algebraic Expressions
+- Topics: Terms, factors, coefficients, addition/subtraction of algebraic expressions
+
+Chapter 11: Exponents and Powers
+- Topics: Laws of exponents, scientific/standard form

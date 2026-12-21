@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "TransitionProfile": {
+      "title": "TransitionProfile",
+      "description": "A teacher-reviewed curriculum interoperability passport for a transferring student, stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the teacher who created and owns this transition profile.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student reference name (synthetic or classroom label).",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "gradeAndSubject": {
+          "type": "string",
+          "description": "Grade level and subject area (e.g., Class 7 Mathematics).",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sourceBoard": {
+          "type": "string",
+          "description": "Outgoing school board name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "destinationBoard": {
+          "type": "string",
+          "description": "Receiving school board name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "studentSummary": {
+          "type": "string",
+          "description": "Concise synthesis of student readiness and transfer timing.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "teacherNotes": {
+          "type": "string",
+          "description": "Teacher placement notes and classroom observations.",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "description": "Teacher approval workflow status.",
+          "enum": ["Draft Review", "Approved by Teacher"]
+        },
+        "evidenceFound": {
+          "type": "array",
+          "description": "Concrete verified learning evidence quotes extracted from student work."
+        },
+        "needsVerification": {
+          "type": "array",
+          "description": "Safety-by-design uncertainty flags with prerequisite impact."
+        },
+        "gapDecisions": {
+          "type": "object",
+          "description": "Teacher verification toggles per flagged topic ('Pending' | 'Confirmed Gap' | 'Already Knows')."
+        },
+        "bridgeFirstStep": {
+          "type": "string",
+          "description": "Top-priority recommended bridge step.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "estimatedBridgeTime": {
+          "type": "string",
+          "description": "Estimated classroom time required to bridge prerequisites.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "diagnosticQuiz": {
+          "type": "array",
+          "description": "3-question diagnostic prerequisite quiz reviewed by the teacher."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "studentName",
+        "gradeAndSubject",
+        "sourceBoard",
+        "destinationBoard",
+        "studentSummary",
+        "teacherNotes",
+        "status",
+        "evidenceFound",
+        "needsVerification",
+        "gapDecisions",
+        "bridgeFirstStep",
+        "estimatedBridgeTime",
+        "diagnosticQuiz",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/transition_profiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/TransitionProfile"
+      },
+      "description": "Teacher-owned student curriculum transition profiles saved after review and approval."
+    }
+  }
+}

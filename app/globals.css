@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-sage {
+  background: linear-gradient(
+    90deg,
+    #ebefe9 0%,
+    #f6f8f5 45%,
+    #e2e9df 60%,
+    #ebefe9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-sage {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}

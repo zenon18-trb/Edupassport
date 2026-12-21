@@ -1,0 +1,41 @@
+BIHAR STATE BOARD (SCERT / BTBC) - CLASS 7 MATHEMATICS SYLLABUS
+Medium: Hindi / Bilingual (English Reference Translation)
+Academic Session: 2026-27 (Synthetic Sprint Reference)
+
+Chapter 1: Integers (पूर्णांक)
+- Introduction to negative and positive integers, number line representation
+- Addition and subtraction of integers, properties of integers
+- Basic multiplication and division rules
+
+Chapter 2: Fractions (भिन्न)
+- Proper, improper, and mixed fractions
+- Equivalent fractions (समतुल्य भिन्न) and simplest form
+- Comparison and ordering of fractions
+- Addition and subtraction of like and unlike fractions
+- Note: Complex word problems on fraction division and decimal-fraction conversion are introduced later in Term 2.
+
+Chapter 3: Decimals (दशमलव)
+- Place value up to thousandths
+- Addition and subtraction of decimals
+- Multiplication of decimals by 10, 100, 1000
+
+Chapter 4: Data Handling (आँकड़ों का प्रबंधन)
+- Collection of data, tally marks, basic arithmetic mean (औसत)
+- Reading simple bar graphs
+
+Chapter 5: Geometry Basics - Lines and Angles (ज्यामितीय आकृतियों की समझ)
+- Complementary, supplementary, and vertically opposite angles
+- Basic properties of triangles
+
+Chapter 6: Simple Equations (सरल समीकरण)
+- Setting up basic one-variable linear equations
+- Solving simple equations by balancing method (Term 2)
+
+Chapter 7: Ratio, Proportion & Unitary Method (अनुपात और समानुपात)
+- Concept of ratio, equivalent ratios, basic unitary method
+
+Chapter 8: Mensuration - Perimeter and Area (परिमाप और क्षेत्रफल)
+- Perimeter and area of squares and rectangles (Term 2)
+
+Chapter 9: Congruence & Symmetry (सर्वांगसमता और सममिति)
+- Line symmetry in regular shapes (Term 2)

@@ -1,0 +1,174 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidEvidenceList(items) {
+      return items is list
+        && items.size() <= 30
+        && (
+          items.size() == 0
+          || (
+            items[0] is map
+            && items[0].keys().hasAll(['topic', 'proof_quote', 'confidence'])
+            && items[0].keys().hasOnly(['topic', 'proof_quote', 'confidence'])
+            && items[0].topic is string && items[0].topic.size() <= 200
+            && items[0].proof_quote is string && items[0].proof_quote.size() <= 1000
+            && items[0].confidence in ['High', 'Medium']
+          )
+        );
+    }
+
+    function isValidVerificationList(items) {
+      return items is list
+        && items.size() <= 30
+        && (
+          items.size() == 0
+          || (
+            items[0] is map
+            && items[0].keys().hasAll(['topic', 'uncertainty_reason', 'cbse_prerequisite_impact'])
+            && items[0].keys().hasOnly(['topic', 'uncertainty_reason', 'cbse_prerequisite_impact'])
+            && items[0].topic is string && items[0].topic.size() <= 200
+            && items[0].uncertainty_reason is string && items[0].uncertainty_reason.size() <= 1000
+            && items[0].cbse_prerequisite_impact is string && items[0].cbse_prerequisite_impact.size() <= 1000
+          )
+        );
+    }
+
+    function isValidQuizList(items) {
+      return items is list
+        && items.size() >= 1
+        && items.size() <= 10
+        && items[0] is map
+        && items[0].keys().hasAll(['question', 'skill_tested'])
+        && items[0].keys().hasOnly(['question', 'skill_tested'])
+        && items[0].question is string && items[0].question.size() >= 1 && items[0].question.size() <= 1000
+        && items[0].skill_tested is string && items[0].skill_tested.size() >= 1 && items[0].skill_tested.size() <= 300;
+    }
+
+    function isValidTransitionProfile(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'studentName',
+          'gradeAndSubject',
+          'sourceBoard',
+          'destinationBoard',
+          'studentSummary',
+          'teacherNotes',
+          'status',
+          'evidenceFound',
+          'needsVerification',
+          'gapDecisions',
+          'bridgeFirstStep',
+          'estimatedBridgeTime',
+          'diagnosticQuiz',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'studentName',
+          'gradeAndSubject',
+          'sourceBoard',
+          'destinationBoard',
+          'studentSummary',
+          'teacherNotes',
+          'status',
+          'evidenceFound',
+          'needsVerification',
+          'gapDecisions',
+          'bridgeFirstStep',
+          'estimatedBridgeTime',
+          'diagnosticQuiz',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.gradeAndSubject is string && data.gradeAndSubject.size() >= 1 && data.gradeAndSubject.size() <= 120
+        && data.sourceBoard is string && data.sourceBoard.size() >= 1 && data.sourceBoard.size() <= 160
+        && data.destinationBoard is string && data.destinationBoard.size() >= 1 && data.destinationBoard.size() <= 160
+        && data.studentSummary is string && data.studentSummary.size() >= 1 && data.studentSummary.size() <= 2000
+        && data.teacherNotes is string && data.teacherNotes.size() <= 2000
+        && data.status in ['Draft Review', 'Approved by Teacher']
+        && isValidEvidenceList(data.evidenceFound)
+        && isValidVerificationList(data.needsVerification)
+        && data.gapDecisions is map && data.gapDecisions.size() <= 30
+        && data.bridgeFirstStep is string && data.bridgeFirstStep.size() >= 1 && data.bridgeFirstStep.size() <= 1000
+        && data.estimatedBridgeTime is string && data.estimatedBridgeTime.size() >= 1 && data.estimatedBridgeTime.size() <= 120
+        && isValidQuizList(data.diagnosticQuiz)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /transition_profiles/{profileId} {
+      allow get: if isVerifiedUser()
+        && isValidId(profileId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(profileId)
+        && isValidTransitionProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(profileId)
+        && existing().ownerId == request.auth.uid
+        && isValidTransitionProfile(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().status == 'Draft Review'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'studentName',
+              'teacherNotes',
+              'status',
+              'gapDecisions',
+              'diagnosticQuiz',
+              'updatedAt'
+            ])
+          )
+          || (
+            existing().status == 'Approved by Teacher'
+            && incoming().status == 'Approved by Teacher'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'teacherNotes',
+              'gapDecisions',
+              'diagnosticQuiz',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(profileId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "EduPassport",
+  "description": "AI curriculum interoperability assistant for school teachers to map transferring students across school boards, verify concrete learning evidence, and approve bridge diagnostic plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
